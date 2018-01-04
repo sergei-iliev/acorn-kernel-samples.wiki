@@ -6,5 +6,7 @@ Repo folder contains the firmware and circuit/pcb board designs as produced by m
 _Circuit_  
 ![RFID Card Reader Circuit](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader_cir.png)
 ***
+_Board_  
+![RFID Card Reader Board](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader_brd.png)
 
 ![RFID Card Reader](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader.jpg)
