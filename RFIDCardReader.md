@@ -1,5 +1,5 @@
 ### RFID Card Reader based on Wiegand 26 protocol.
-/screenshots/card_reader.jpg
+![RFID Card Reader](screenshots/card_reader.jpg)
 Mega Acorn kernel is used to monitor Card Reader device, decoding and communication over RS232. All tasks are executed in parallel.
 Card and Department codes are sent to remote PC for further processing. Any error code is sent back to notify user at RFID terminal.
 Repo folder contains the firmware and circuit/pcb board designs as produced by myNetPCB.
