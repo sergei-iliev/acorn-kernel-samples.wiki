@@ -8,6 +8,6 @@ _Circuit_
 ***
 _Board_  
 ![RFID Card Reader Board](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader_brd.png)
-_Demo Product_  
 ***
+_Demo Product_  
 ![RFID Card Reader](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader.jpg)
