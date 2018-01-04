@@ -4,7 +4,7 @@ Card and Department codes are sent to remote PC for further processing. Any erro
 Repo folder contains the firmware and circuit/pcb board designs as produced by myNetPCB.  
 
 _Circuit_  
-
+![RFID Card Reader Circuit](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader_cir.png)
 ***
 
 ![RFID Card Reader](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader.jpg)
