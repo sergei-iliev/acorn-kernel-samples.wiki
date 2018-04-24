@@ -8,3 +8,7 @@ _Circuit_
 ***
 _Board_  
 ![Solar Control Board](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/solar_v1_brd.png)
+
+***
+_Demo product_  
+![Solar Control Board](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/solar_pic3.jpg)
