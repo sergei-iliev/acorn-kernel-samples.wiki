@@ -3,3 +3,6 @@ RFID Card Reader powered by Acorn kernel RTOS and ATMega168PA used as CPU. WiFi 
 [WiFi Card Reader ATMega168PA](https://github.com/sergei-iliev/acorn-kernel-samples/tree/master/WiFIWebCardReader_Mega168)
 ###
 ![WiFi Web Card Reader](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader_mega168_cir.jpg)
+###
+![WiFi Web Card Reader](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/card_reader_mega168_brd.jpg)
+
