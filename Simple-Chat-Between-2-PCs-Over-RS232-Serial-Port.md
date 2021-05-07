@@ -7,4 +7,4 @@ Simple chat messaging between 2 PC's using Arduino Mega 2560 Pro . The board has
 
 Arduino Mega 2560 runs 4 tasks concurrently within Acorn micro kernel observing the Producer - Consumer design pattern to facilitate asynchronous communication with the 2 UART channels 
 
-# Task #1 character producer for channel 1
+### Task #1 character producer for channel 1
