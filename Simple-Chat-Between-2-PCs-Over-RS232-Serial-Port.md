@@ -22,9 +22,9 @@ rs232_ch1_task_producer:
 
 rs232mainInt:
 	ldi ZL,low(buffer_input_one)
-    ldi ZH,high(buffer_input_one)
+        ldi ZH,high(buffer_input_one)
 	
-    ldi axl,QUEUE_CLIENT_ONE_MAX_SIZE    
+        ldi axl,QUEUE_CLIENT_ONE_MAX_SIZE    
 	
 	_INTERRUPT_WAIT RX1_INT_ID
 		lds argument,rxByte1
