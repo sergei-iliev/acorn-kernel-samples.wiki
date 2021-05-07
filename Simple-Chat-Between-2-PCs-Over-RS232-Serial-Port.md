@@ -7,7 +7,8 @@ Simple chat messaging between 2 PC's using Arduino Mega 2560 Pro . The board has
 
 Arduino Mega 2560 runs 4 tasks concurrently within Acorn micro kernel observing the Producer - Consumer design pattern to facilitate asynchronous communication with the 2 UART channels 
 
-### Task #1 character producer for channel 1
+### Task #1 character producer for UART channel 1
+Incoming bytes from Rx1 Interrupt handler RS232 channel 1(first PC) are fed into a circular queue-like buffer dedicated to channel 1.
 ```assembler
 rs232_ch1_task_producer:		 
   rcall rs232_ch1_init
@@ -37,4 +38,37 @@ rs232mainInt:
     _EVENT_SET   RX1_EVENT_ID, TASK_CONTEXT
 
 rjmp rs232mainInt
+```
+
+###Task #2 character consumer for channel 1
+Tasks #1 notifies Task #2 by firing an event when End of Line character is encountered in input stream. Task #2 consumes all available characters and sends them sequentially to RS232 Channel 2 (second PC)
+```assembler
+rs232_ch1_task_consumer:
+   _THRESHOLD_BARRIER_WAIT InitTasksBarrier,TASKS_NUMBER 
+
+rs232main1_consumer:
+	_EVENT_WAIT   RX1_EVENT_ID
+cons1_loop:	
+	_DISABLE_TASK_SWITCH TRUE
+	;read current size of input bytes from client 1
+  	ldi ZL,low(buffer_input_one)
+	ldi ZH,high(buffer_input_one)
+
+	ldi axl,QUEUE_CLIENT_ONE_MAX_SIZE
+	
+	rcall queue8_dequeue
+
+	_DISABLE_TASK_SWITCH FALSE
+	
+	mov	argument,return	
+	rcall rs232_send_byte2			;send to channel 2
+
+	//test if empty
+	ldi ZL,low(buffer_input_one)
+	ldi ZH,high(buffer_input_one)
+	
+	rcall queue8_is_empty		
+	brtc cons1_loop				;drain the buffer
+
+rjmp rs232main1_consumer
 ```
