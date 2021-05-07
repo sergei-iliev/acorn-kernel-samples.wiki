@@ -40,7 +40,7 @@ rs232mainInt:
 rjmp rs232mainInt
 ```
 
-###Task #2 character consumer for channel 1
+### Task #2 character consumer for channel 1
 Tasks #1 notifies Task #2 by firing an event when End of Line character is encountered in input stream. Task #2 consumes all available characters and sends them sequentially to RS232 Channel 2 (second PC)
 ```assembler
 rs232_ch1_task_consumer:
