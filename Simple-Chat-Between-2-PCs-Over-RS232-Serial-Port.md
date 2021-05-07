@@ -9,7 +9,32 @@ Arduino Mega 2560 runs 4 tasks concurrently within Acorn micro kernel observing 
 
 ### Task #1 character producer for channel 1
 ```assembler
-if (isAwesome){
-  return true
-}
+rs232_ch1_task_producer:		 
+  rcall rs232_ch1_init
+  _THRESHOLD_BARRIER_WAIT InitTasksBarrier,TASKS_NUMBER 
+
+  _INTERRUPT_DISPATCHER_INIT temp,RX1_INT_ID
+  ;input
+  	ldi ZL,low(buffer_input_one)
+	ldi ZH,high(buffer_input_one)
+	
+	rcall queue8_init
+
+rs232mainInt:
+	ldi ZL,low(buffer_input_one)
+    ldi ZH,high(buffer_input_one)
+	
+    ldi axl,QUEUE_CLIENT_ONE_MAX_SIZE    
+	
+	_INTERRUPT_WAIT RX1_INT_ID
+		lds argument,rxByte1
+		rcall queue8_enqueue
+	_INTERRUPT_END RX1_INT_ID
+	
+	;sbi PORTF,PF1    
+	cpi argument,10
+	brne rs232mainInt
+    _EVENT_SET   RX1_EVENT_ID, TASK_CONTEXT
+
+rjmp rs232mainInt
 ```
