@@ -105,3 +105,39 @@ rs232mainInt2:
 
 rjmp rs232mainInt2
 ```
+
+### Task #4 character consumer for channel 2
+Tasks #3 notifies Task #4 by firing an event when End of Line(0x10) character is encountered in input stream. Task #4 consumes all available characters and sends them sequentially to RS232 Channel 1 (first PC)
+```assembler
+rs232_ch2_task_consumer:
+   _THRESHOLD_BARRIER_WAIT InitTasksBarrier,TASKS_NUMBER 
+
+rs232main2_consumer2:
+	_EVENT_WAIT   RX2_EVENT_ID
+
+cons2_loop:	
+	_DISABLE_TASK_SWITCH TRUE
+	
+  	ldi ZL,low(buffer_input_two)
+	ldi ZH,high(buffer_input_two)
+	
+	ldi axl,QUEUE_CLIENT_TWO_MAX_SIZE
+	
+	rcall queue8_dequeue
+	
+	_DISABLE_TASK_SWITCH FALSE
+	
+	mov	argument,return
+	rcall rs232_send_byte1			;Send to channel 1
+
+	//test if empty
+	ldi ZL,low(buffer_input_two)
+	ldi ZH,high(buffer_input_two)
+	
+	rcall queue8_is_empty		
+	brtc cons2_loop				;drain the buffer
+			
+rjmp rs232main2_consumer2
+```
+
+Needless to say Acorn micro-kernel synchronizes access to shared queue structures.
