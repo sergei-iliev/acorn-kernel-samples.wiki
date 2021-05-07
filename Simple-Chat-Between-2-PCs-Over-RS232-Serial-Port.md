@@ -40,7 +40,7 @@ rs232mainInt:
 rjmp rs232mainInt
 ```
 
-### Task #2 character consumer for channel 1
+### Task #2 character consumer for UART channel 1
 Tasks #1 notifies Task #2 by firing an event when End of Line character is encountered in input stream. Task #2 consumes all available characters and sends them sequentially to RS232 Channel 2 (second PC)
 ```assembler
 rs232_ch1_task_consumer:
@@ -71,4 +71,37 @@ cons1_loop:
 	brtc cons1_loop				;drain the buffer
 
 rjmp rs232main1_consumer
+```
+
+### Task#3 character producer for UART channel 2
+Incoming bytes from Rx2 Interrupt handler RS232 channel 2(second PC) are fed into a circular queue-like buffer dedicated to channel 2.
+```assembler
+rs232_ch2_task_producer:		 
+  rcall rs232_ch2_init
+  _THRESHOLD_BARRIER_WAIT InitTasksBarrier,TASKS_NUMBER 
+
+  _INTERRUPT_DISPATCHER_INIT temp,RX2_INT_ID
+  ;input
+  	ldi ZL,low(buffer_input_two)
+	ldi ZH,high(buffer_input_two)
+	
+	rcall queue8_init
+
+rs232mainInt2:
+	ldi ZL,low(buffer_input_two)
+        ldi ZH,high(buffer_input_two)
+	
+        ldi axl,QUEUE_CLIENT_TWO_MAX_SIZE    
+	
+	_INTERRUPT_WAIT RX2_INT_ID
+		lds argument,rxByte2		
+		rcall queue8_enqueue
+	_INTERRUPT_END RX2_INT_ID
+	
+	;sbi PORTF,PF1
+	cpi argument,10
+	brne rs232mainInt2
+    _EVENT_SET   RX2_EVENT_ID, TASK_CONTEXT
+
+rjmp rs232mainInt2
 ```
