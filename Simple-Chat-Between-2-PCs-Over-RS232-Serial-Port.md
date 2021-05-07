@@ -106,7 +106,7 @@ rs232mainInt2:
 rjmp rs232mainInt2
 ```
 
-### Task #4 character consumer for channel 2
+### Task #4 character consumer for UART channel 2
 Tasks #3 notifies Task #4 by firing an event when End of Line(0x10) character is encountered in input stream. Task #4 consumes all available characters and sends them sequentially to RS232 Channel 1 (first PC)
 ```assembler
 rs232_ch2_task_consumer:
