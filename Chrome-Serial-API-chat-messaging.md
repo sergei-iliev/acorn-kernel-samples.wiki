@@ -133,3 +133,51 @@ wait_rx_int_e:
 
 rjmp main_usart_e
 ```
+### Channel E producer - UART Rx interrupt handler dispatcher
+```assembler
+ USARTE0_Rx:
+_PRE_INTERRUPT
+        push ZH
+	push ZL
+	push cxh
+	push cxl
+	push dxh
+	push dxl
+	push axh
+	push axl
+        push argument
+	push bxl
+	push bxh
+	push r0
+	push r1
+        push r2
+	push r3
+
+	;read USART data in 16bit buffer
+        lds dxl,USARTE0_DATA
+
+	ldi ZL,low(usartE0_16)
+	ldi ZH,high(usartE0_16)	  	
+	ldi axl,low(USARTE0_QUEUE_MAX_SIZE)
+	ldi axh,high(USARTE0_QUEUE_MAX_SIZE)
+	
+	rcall spc_queue16_push_from_isr	
+
+	pop r3
+	pop r2
+	pop r1
+	pop r0
+	pop bxh
+	pop bxl
+	pop argument
+	pop axl
+	pop axh
+	pop dxl
+	pop dxh
+	pop cxl
+	pop cxh
+	pop ZL
+	pop ZH
+
+_keDISPATCH_DPC RX2_INT_ID
+```
