@@ -11,7 +11,7 @@ OLIMEX PX128A1 board runs 4 tasks concurrently within Acorn micro kernel, observ
 ![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_1.png) 
 ![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_2.png) 
 
-### Task #1 consumer UART channel 1
+### Task #1 consumer - UART channel D
 Incoming bytes from Rx1 Interrupt handler RS232 channel 1(first PC) are into a circular queue-like buffer dedicated to channel 1.
 Same task dispatches bytes to channel 2
 ```assembler
@@ -48,7 +48,7 @@ wait_rx_int_d:
 
 rjmp main_usart_d	
 ```
-### Channel #1  UART Rx interrupt handler dispatcher
+### Channel D producer - UART Rx interrupt handler dispatcher
 ```assembler
  USARTD0_Rx:
 _PRE_INTERRUPT
