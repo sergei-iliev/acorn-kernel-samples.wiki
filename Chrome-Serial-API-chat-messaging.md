@@ -10,3 +10,36 @@ OLIMEX PX128A1 board runs 4 tasks concurrently within Acorn micro kernel, observ
 ### Chrome web page client
 ![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_1.png) 
 ![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_2.png) 
+
+```assembler
+usart_task_D:
+        //***init buffer channel D0 
+	ldi ZL,low(usartD0_16)
+	ldi ZH,high(usartD0_16)
+	rcall spc_queue16_init
+
+	/* USARTD0, 8 Data bits, No Parity, 1 Stop bit. */
+	rcall usart_init_d_int
+
+_THRESHOLD_BARRIER_WAIT  InitTasksBarrier,TASKS_NUMBER
+
+_INTERRUPT_DISPATCHER_INIT temp,RX1_INT_ID
+
+main_usart_d:
+
+    _INTERRUPT_WAIT RX1_INT_ID
+		ldi ZL,low(usartD0_16)
+		ldi ZH,high(usartD0_16)	  	
+		ldi axl,low(USARTD0_QUEUE_MAX_SIZE)
+		ldi axh,high(USARTD0_QUEUE_MAX_SIZE)		
+		rcall spc_queue16_pop
+	_INTERRUPT_END RX1_INT_ID
+
+	;queue output is in `dxh:dxl`
+    brts wait_rx_int_d		;is empty queue?
+    rjmp main_usart_d		
+
+wait_rx_int_d:
+	rcall usart_send_byte_e
+
+rjmp main_usart_d	
