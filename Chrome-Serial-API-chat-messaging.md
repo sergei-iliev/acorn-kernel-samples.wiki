@@ -1,4 +1,4 @@
-Simple chat messaging between 2 PC's using OLIMEX PX128A1 board running XMEGA acorn micro kernel. Two UART chennels are used to connect 2 PCs that run [Chrome browser  Chat UI](https://sergei-iliev.github.io/serial-chat/) as clients written in vuejs.
+Simple chat messaging between 2 PC's using OLIMEX PX128A1 board running XMEGA acorn micro kernel. Two UART chennels are used to connect 2 PCs that run [Chrome browser  Chat UI](https://sergei-iliev.github.io/serial-chat/) as clients written in vuejs. In contrast to [RS232Chat](https://github.com/sergei-iliev/acorn-kernel-samples/wiki/Simple-Chat-Between-2-PCs-Over-RS232-Serial-Port) that is using Windows exe  as UI client, here the client is rendered in Chrome Browser and Serial API is used set up RS232 channel in both directions.  
 
 
 ###
