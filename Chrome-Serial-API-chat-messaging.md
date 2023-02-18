@@ -9,3 +9,4 @@ OLIMEX PX128A1 board runs 4 tasks concurrently within Acorn micro kernel, observ
 
 ### Chrome web page client
 ![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_1.png) 
+![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_2.png) 
