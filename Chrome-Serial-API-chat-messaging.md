@@ -181,3 +181,5 @@ _PRE_INTERRUPT
 
 _keDISPATCH_DPC RX2_INT_ID
 ```
+
+Acorn micro-kernel synchronizes access to shared queue structures for both channels
