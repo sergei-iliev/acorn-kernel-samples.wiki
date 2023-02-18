@@ -44,6 +44,6 @@ main_usart_d:
 
 wait_rx_int_d:
 /*SEND to channel #2*/
-	rcall usart_send_bytes_e
+    rcall usart_send_bytes_e
 
 rjmp main_usart_d	
