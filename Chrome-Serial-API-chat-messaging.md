@@ -12,8 +12,8 @@ OLIMEX PX128A1 board runs 4 tasks concurrently within Acorn micro kernel, observ
 ![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_2.png) 
 
 ### Task #1 consumer - UART channel D
-Incoming bytes from Rx1 Interrupt handler RS232 channel 1(first PC) are into a circular queue-like buffer dedicated to channel 1.
-Same task dispatches bytes to channel 2
+Incoming bytes from Rx1 Interrupt handler channel D(first PC) are fed into a circular queue-like buffer dedicated to channel D.
+Same task dispatches bytes to channel E
 ```assembler
 usart_task_D:
         //***init buffer channel D0 
@@ -97,4 +97,39 @@ _PRE_INTERRUPT
 	pop ZH
 
 _keDISPATCH_DPC RX1_INT_ID
+```
+### Task #2 consumer - UART channel E
+Incoming bytes from Rx2 Interrupt handler channel E(second PC) are fed into a circular queue-like buffer dedicated to channel E.
+Same task dispatches bytes to channel D
+```assembler
+usart_task_E:
+    	ldi ZL,low(usartE0_16)
+	ldi ZH,high(usartE0_16)
+	rcall spc_queue16_init
+
+	/* USARTE0, 8 Data bits, No Parity, 1 Stop bit. */
+	rcall usart_init_e_int
+	
+_THRESHOLD_BARRIER_WAIT  InitTasksBarrier,TASKS_NUMBER
+
+_INTERRUPT_DISPATCHER_INIT temp,RX2_INT_ID
+
+main_usart_e:
+    ;pop from other channel
+	_INTERRUPT_WAIT RX2_INT_ID
+		ldi ZL,low(usartE0_16)
+		ldi ZH,high(usartE0_16)	  	
+		ldi axl,low(USARTE0_QUEUE_MAX_SIZE)
+		ldi axh,high(USARTE0_QUEUE_MAX_SIZE)		
+		rcall spc_queue16_pop
+	_INTERRUPT_END RX2_INT_ID
+
+	;queue output is in `dxh:dxl`
+        brts wait_rx_int_e		;is empty queue?
+        rjmp main_usart_e
+
+wait_rx_int_e:    
+	rcall usart_send_byte_d			;cross channel
+
+rjmp main_usart_e
 ```
