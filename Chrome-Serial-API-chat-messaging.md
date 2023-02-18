@@ -47,3 +47,54 @@ wait_rx_int_d:
     rcall usart_send_bytes_e
 
 rjmp main_usart_d	
+```
+### Channel #1  UART Rx interrupt handler dispatcher
+```assembler
+ USARTD0_Rx:
+_PRE_INTERRUPT
+        push ZH
+	push ZL
+	push cxh
+	push cxl
+	push dxh
+	push dxl
+	push axh
+	push axl
+        push argument
+	push bxl
+	push bxh
+	push r0
+	push r1
+        push r2
+	push r3
+
+
+
+	;read USART data in 16bit buffer
+        lds dxl,USARTD0_DATA
+
+	ldi ZL,low(usartD0_16)
+	ldi ZH,high(usartD0_16)	  	
+	ldi axl,low(USARTD0_QUEUE_MAX_SIZE)
+	ldi axh,high(USARTD0_QUEUE_MAX_SIZE)
+	
+	rcall spc_queue16_push_from_isr	
+
+	pop r3
+	pop r2
+	pop r1
+	pop r0
+	pop bxh
+	pop bxl
+	pop argument
+	pop axl
+	pop axh
+	pop dxl
+	pop dxh
+	pop cxl
+	pop cxh
+	pop ZL
+	pop ZH
+
+_keDISPATCH_DPC RX1_INT_ID
+```
