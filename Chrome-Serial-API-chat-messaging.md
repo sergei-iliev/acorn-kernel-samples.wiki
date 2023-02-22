@@ -8,6 +8,7 @@ Simple chat messaging between 2 PC's using OLIMEX PX128A1 board running XMEGA ac
 OLIMEX PX128A1 board runs 4 tasks concurrently within Acorn micro kernel, observing the Producer - Consumer design pattern to facilitate asynchronous communication within the 2 UART channels and LCD control screen. 
 
 ### Chrome web page client
+[Browser based UI client](https://sergei-iliev.github.io/serial-chat) running on both PC's
 ![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_1.png) 
 ![Web Browser Serial API Chat](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/serial_ui_2.png) 
 
