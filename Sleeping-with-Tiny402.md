@@ -1,0 +1,1 @@
+Demo sample presents the new SLEEP kernel API working in multitasking mode
