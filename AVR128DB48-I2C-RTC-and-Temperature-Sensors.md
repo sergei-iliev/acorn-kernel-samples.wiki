@@ -1,5 +1,7 @@
 Preemptive Acorn Mega Kernel firmware for the **AVR128DB48**. Four tasks start together: an LED heartbeat, a USART consumer, a DS1302 producer, and a DS1307 + TC74A1 producer.
 
+![I2C sensor bus](https://github.com/sergei-iliev/acorn-kernel-samples/blob/master/screenshots/avr128db48_i2c_sensors.png) 
+
 Each sensor task is the only producer of its own queue. **`usart0_task`** is the only consumer of both queues and writes the bytes to the serial port.
 
 ## Requirements
