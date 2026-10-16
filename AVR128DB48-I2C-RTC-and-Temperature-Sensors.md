@@ -86,3 +86,5 @@ Raw binary bytes, not ASCII. Time and date are BCD. Temperature is a signed Cels
 
 Markers `0x00` and `0xFF` identify which chip sent the packet. `0x00` travels on `i2c_queue`. `0xFF` travels on `aux_queue`.
 
+[Link to firmware](https://github.com/sergei-iliev/acorn-kernel-samples/tree/master/avr128db48_i2c_sensors) 
+
