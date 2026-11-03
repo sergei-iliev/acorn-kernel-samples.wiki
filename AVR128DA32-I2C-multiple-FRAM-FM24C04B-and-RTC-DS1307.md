@@ -1,1 +1,2 @@
-sd
+Acorn Mega micro kernel firmware running on **AVR128DA32**. Four tasks running together: an LED heartbeat, a USART consumer, DS1307 time measurement connected to I2C channel 0 and multiple FRAMs FM24C04B connected to I2C channel 1.Access to USART shared resource is synchronized via LOCK.
+ 
